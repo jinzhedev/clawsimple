@@ -1,21 +1,22 @@
-'use client';
+"use client";
 
-import Image from 'next/image';
-import Link from 'next/link';
-import { useLocale, useTranslations } from 'next-intl';
-import { useState, useSyncExternalStore } from 'react';
-import { Button } from '@/components/ui/button';
-import { LocaleSwitcher } from './locale-switcher';
-import { Menu, X } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { AUTH_HINT_CHANGED_EVENT, readAuthHint } from '@/lib/auth/hint';
+import Image from "next/image";
+import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
+import { useState, useSyncExternalStore } from "react";
+import { Button } from "@/components/ui/button";
+import { LocaleSwitcher } from "./locale-switcher";
+import { Menu, X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { AUTH_HINT_CHANGED_EVENT, readAuthHint } from "@/lib/auth/hint";
 // import { WhatsNew } from '@/components/whats-new';
-import { ThemeToggle } from './theme-toggle';
+import { ThemeToggle } from "./theme-toggle";
 
 const navLinks = [
-  { href: '/blog', label: 'common.blog', type: 'page' },
-  { href: '#pricing', label: 'common.pricing', type: 'anchor' },
-  { href: '#deploy', label: 'common.deploy', type: 'anchor' },
+  { href: "/blog", label: "common.blog", type: "page" },
+  { href: "/cloud-mac-mini", label: "common.cloudMacMini", type: "page" },
+  { href: "#pricing", label: "common.pricing", type: "anchor" },
+  { href: "#deploy", label: "common.deploy", type: "anchor" },
 ];
 
 export function Header() {
@@ -28,12 +29,12 @@ export function Header() {
   // server snapshot always returns false, client snapshot reads localStorage.
   const hasAuthHint = useSyncExternalStore(
     (listener) => {
-      if (typeof window === 'undefined') return () => {};
+      if (typeof window === "undefined") return () => {};
       window.addEventListener(AUTH_HINT_CHANGED_EVENT, listener);
-      window.addEventListener('storage', listener);
+      window.addEventListener("storage", listener);
       return () => {
         window.removeEventListener(AUTH_HINT_CHANGED_EVENT, listener);
-        window.removeEventListener('storage', listener);
+        window.removeEventListener("storage", listener);
       };
     },
     // Client snapshot — read localStorage after hydration.
@@ -64,10 +65,10 @@ export function Header() {
         {/* Desktop Navigation */}
         <nav className="hidden md:flex md:items-center md:gap-6">
           {navLinks.map((link) => {
-            const isExternal = link.type === 'external';
+            const isExternal = link.type === "external";
             const href = isExternal
               ? link.href
-              : `/${locale}${link.href.startsWith('#') ? link.href : link.href}`;
+              : `/${locale}${link.href.startsWith("#") ? link.href : link.href}`;
 
             return isExternal ? (
               <a
@@ -99,12 +100,19 @@ export function Header() {
         </nav>
 
         <div className="hidden md:flex md:items-center md:gap-4">
-{/* Removed WhatsNew from here */}
+          {/* Removed WhatsNew from here */}
           <ThemeToggle />
           <LocaleSwitcher />
-          <Button variant="ghost" size="sm" className="text-[#5c534c] dark:text-zinc-300" asChild>
-            <Link href={hasAuthHint ? `/${locale}/profile` : `/${locale}/signin`}>
-              {hasAuthHint ? t('common.dashboard') : t('common.signIn')}
+          <Button
+            variant="ghost"
+            size="sm"
+            className="text-[#5c534c] dark:text-zinc-300"
+            asChild
+          >
+            <Link
+              href={hasAuthHint ? `/${locale}/profile` : `/${locale}/signin`}
+            >
+              {hasAuthHint ? t("common.dashboard") : t("common.signIn")}
             </Link>
           </Button>
         </div>
@@ -125,18 +133,18 @@ export function Header() {
         {isOpen && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
+            animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2 }}
             className="md:hidden"
           >
             <nav className="border-t border-[#e7ddd2] bg-[#f9f6f1] p-4 dark:border-zinc-800 dark:bg-zinc-950">
-                <div className="flex flex-col gap-4">
-                  {navLinks.map((link) => {
-                    const isExternal = link.type === 'external';
+              <div className="flex flex-col gap-4">
+                {navLinks.map((link) => {
+                  const isExternal = link.type === "external";
                   const href = isExternal
                     ? link.href
-                    : `/${locale}${link.href.startsWith('#') ? link.href : link.href}`;
+                    : `/${locale}${link.href.startsWith("#") ? link.href : link.href}`;
 
                   return isExternal ? (
                     <a
@@ -184,8 +192,13 @@ export function Header() {
                     asChild
                     className="w-full justify-start text-[#5c534c] dark:text-zinc-300"
                   >
-                    <Link href={hasAuthHint ? `/${locale}/profile` : `/${locale}/signin`} onClick={closeMobileMenu}>
-                      {hasAuthHint ? t('common.dashboard') : t('common.signIn')}
+                    <Link
+                      href={
+                        hasAuthHint ? `/${locale}/profile` : `/${locale}/signin`
+                      }
+                      onClick={closeMobileMenu}
+                    >
+                      {hasAuthHint ? t("common.dashboard") : t("common.signIn")}
                     </Link>
                   </Button>
                 </div>

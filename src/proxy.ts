@@ -1,12 +1,12 @@
-import { NextResponse, type NextRequest } from 'next/server';
-import createMiddleware from 'next-intl/middleware';
-import { locales, defaultLocale } from './lib/i18n/config';
-import { isMaintenanceModeEnabled } from './lib/maintenance-mode';
+import { NextResponse, type NextRequest } from "next/server";
+import createMiddleware from "next-intl/middleware";
+import { locales, defaultLocale } from "./lib/i18n/config";
+import { isMaintenanceModeEnabled } from "./lib/maintenance-mode";
 
 const intlProxy = createMiddleware({
   locales,
   defaultLocale,
-  localePrefix: 'always',
+  localePrefix: "always",
 });
 
 // Simple in-memory rate limiter
@@ -53,7 +53,9 @@ async function rateLimit(request: NextRequest) {
     return new NextResponse("Too Many Requests", {
       status: 429,
       headers: {
-        "Retry-After": Math.ceil((RATE_LIMIT_WINDOW - (now - record.lastReset)) / 1000).toString(),
+        "Retry-After": Math.ceil(
+          (RATE_LIMIT_WINDOW - (now - record.lastReset)) / 1000,
+        ).toString(),
         "X-RateLimit-Limit": MAX_REQUESTS.toString(),
         "X-RateLimit-Remaining": "0",
         "X-RateLimit-Reset": (record.lastReset + RATE_LIMIT_WINDOW).toString(),
@@ -72,9 +74,7 @@ export async function proxy(request: NextRequest) {
   if (isMaintenance && !request.nextUrl.pathname.startsWith("/api/")) {
     // Dynamic import to keep the full HTML out of the edge bundle when
     // maintenance mode is off.
-    const { getMaintenancePageHtml } = await import(
-      "@/lib/maintenance-page"
-    );
+    const { getMaintenancePageHtml } = await import("@/lib/maintenance-page");
     return new NextResponse(getMaintenancePageHtml(), {
       status: 503,
       headers: {
@@ -95,7 +95,15 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // 2. Delegate to next-intl proxy for other routes
+  // 2. Keep unlocalized redirect routes (/go/*) out of next-intl locale redirects
+  if (
+    request.nextUrl.pathname === "/go" ||
+    request.nextUrl.pathname.startsWith("/go/")
+  ) {
+    return NextResponse.next();
+  }
+
+  // 3. Delegate to next-intl proxy for other routes
   return intlProxy(request);
 }
 
@@ -103,7 +111,7 @@ export const config = {
   matcher: [
     // Verify API routes for rate limiting
     "/api/:path*",
-    // Exclude API from intl match, but catch everything else
-    '/((?!api|_next/static|_next/image|_vercel|favicon.ico|favicon-.*|sitemap.xml|robots.txt|.*\\..*).*)'
+    // Exclude API and /go redirect routes from intl match, but catch everything else
+    "/((?!api|go(?:/|$)|_next/static|_next/image|_vercel|favicon.ico|favicon-.*|sitemap.xml|robots.txt|.*\\..*).*)",
   ],
 };

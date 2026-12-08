@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useTranslations } from "next-intl";
+import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 import { ChevronDown } from "lucide-react";
 import { FaqJsonLd } from "@/components/seo/faq-json-ld";
 
@@ -12,46 +13,59 @@ const fadeUp = {
 };
 
 export function FaqSection() {
+  const locale = useLocale();
   const t = useTranslations("home.faq");
 
   const faqs = [
     {
+      id: "telegramWhy",
       question: t("items.telegramWhy.question"),
       answer: t("items.telegramWhy.answer"),
     },
     {
+      id: "telegramCredentials",
       question: t("items.telegramCredentials.question"),
       answer: t("items.telegramCredentials.answer"),
     },
     {
+      id: "hermesSwitch",
       question: t("items.hermesSwitch.question"),
       answer: t("items.hermesSwitch.answer"),
     },
     {
+      id: "cloudVsMacMini",
       question: t("items.cloudVsMacMini.question"),
       answer: t("items.cloudVsMacMini.answer"),
+      linkHref: `/${locale}/cloud-mac-mini`,
+      linkLabel: t("cloudVsMacMiniLink"),
     },
     {
+      id: "modelRecommendation",
       question: t("items.modelRecommendation.question"),
       answer: t("items.modelRecommendation.answer"),
     },
     {
+      id: "billingMethod",
       question: t("items.billingMethod.question"),
       answer: t("items.billingMethod.answer"),
     },
     {
+      id: "addAgentBilling",
       question: t("items.addAgentBilling.question"),
       answer: t("items.addAgentBilling.answer"),
     },
     {
+      id: "addAgentRequirements",
       question: t("items.addAgentRequirements.question"),
       answer: t("items.addAgentRequirements.answer"),
     },
     {
+      id: "addAgentFlow",
       question: t("items.addAgentFlow.question"),
       answer: t("items.addAgentFlow.answer"),
     },
     {
+      id: "addAgentCapacity",
       question: t("items.addAgentCapacity.question"),
       answer: t("items.addAgentCapacity.answer"),
     },
@@ -94,6 +108,16 @@ export function FaqSection() {
               <p className="mt-3 text-sm leading-6 text-muted-foreground">
                 {faq.answer}
               </p>
+              {"linkHref" in faq && faq.linkHref ? (
+                <p className="mt-2.5 text-sm">
+                  <Link
+                    href={faq.linkHref}
+                    className="font-medium text-primary underline-offset-4 hover:underline"
+                  >
+                    {faq.linkLabel}
+                  </Link>
+                </p>
+              ) : null}
             </details>
           ))}
         </div>

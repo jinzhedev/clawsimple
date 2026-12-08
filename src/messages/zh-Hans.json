@@ -15,7 +15,8 @@
     "whatsNew": "最新更新",
     "viewAllUpdates": "查看所有更新",
     "relaunchFixHint": "新功能通常可直接使用；如果遇到异常，请联系支持，我们会检查服务器。",
-    "loading": "加载中..."
+    "loading": "加载中...",
+    "cloudMacMini": "云端 Mac mini"
   },
   "home": {
     "socialProof": {
@@ -244,7 +245,12 @@
           "question": "一般几个 agent 会让一个 deployment 开始紧张？不同 agent 的 AI credits 是共享的吗？",
           "answer": "当前实现里没有一个固定通用数字。少量轻量 Telegram 助手通常可以共存；真正容易紧张的是多个 agent 同时活跃、频繁跑长工具调用，或一起使用更重的模型。托管 AI credits 是按 deployment 或 seat 维度统计的，所以同一个 deployment 下的 agent 会共享同一份用量池。"
         }
-      }
+      },
+      "cloudVsMacMiniLink": "对比云端 Mac mini 服务商与价格 →"
+    },
+    "meta": {
+      "title": "ClawSimple - OpenClaw 与 Hermes Agent 托管云服务",
+      "description": "3 分钟在私有云服务器上部署 OpenClaw 2026.12 或 Hermes Agent v1.0.0。内置平台 AI 额度、托管搜索与 Telegram 机器人运维。"
     }
   },
   "pricing": {
@@ -884,5 +890,135 @@
     "login": "登录",
     "dashboard": "控制台",
     "expired": "登录状态已变化，请重新发起对话。"
+  },
+  "macMini": {
+    "meta": {
+      "title": "OpenClaw 与 Hermes 云端 Mac mini 租用对比（2026 年 12 月实测）| ClawSimple",
+      "description": "对比 2026 年 12 月主流云端 Mac mini 服务商（Macly、My Remote Mac、Mac Mini Vault、HostMyApple、MacRent、OakHost、Scaleway）与 ClawSimple 托管 Linux 方案。"
+    },
+    "hero": {
+      "eyebrow": "2026 年 12 月硬件与云端实测",
+      "title": "用云端 Mac mini 跑 OpenClaw：什么时候真需要，什么时候纯粹多花钱",
+      "subtitle": "绝大多数 Telegram 和 Discord 机器人跑在 Linux 上更快更省。只有必须用到 macOS 应用、Xcode 或本地 Metal 模型时，才值得租云端 Mac mini。",
+      "primaryCta": "对比 Mac mini 服务商",
+      "secondaryCta": "3 分钟部署 Linux 机器人"
+    },
+    "reality": {
+      "title": "租用云端 Mac 之前先核对这 3 件事",
+      "cards": {
+        "whenMac": {
+          "title": "什么时候真需要云端 Mac mini",
+          "body": "工作流依赖 Apple 备忘录、提醒事项、Safari、快捷指令、Xcode iOS 构建，或需要 16GB 以上统一内存跑本地 Ollama 模型。"
+        },
+        "whenLinux": {
+          "title": "什么时候托管 Linux 省 75% 预算",
+          "body": "如果只是 Telegram、Discord 或接云端 API 的 OpenClaw / Hermes 任务，ClawSimple 年付折合 $24.92/月（月付 $29.90），含 AI 额度且 3 分钟上线。"
+        },
+        "imessageCaveat": {
+          "title": "关于 iMessage 与 Apple ID 的风险",
+          "body": "几乎所有商业机房 IP 的云端 Mac 都会触发 Apple ID 与 iMessage 风控封禁。不要只为了接 iMessage 去租云端 Mac mini。"
+        }
+      }
+    },
+    "table": {
+      "title": "云端 Mac mini 服务商对比（2026 年 12 月核对）",
+      "subtitle": "按独立裸机与 macOS VPS 口径整理，并与 ClawSimple 托管 Linux 基线直接对照。",
+      "filters": {
+        "all": "全部",
+        "shortTerm": "支持日租 / 小时",
+        "monthly": "仅按月套餐"
+      },
+      "columns": {
+        "provider": "服务商",
+        "hardware": "硬件配置",
+        "price": "官网核对价格",
+        "billingRegion": "计费与区域",
+        "notes": "OpenClaw 适配说明",
+        "action": "入口"
+      },
+      "billingLabels": {
+        "daily_monthly": "日租 / 月付",
+        "monthly": "按月计费",
+        "hourly_monthly": "按小时 / 月付"
+      },
+      "visitAction": "前往官网",
+      "affiliateTag": "合作链接",
+      "disclosure": "价格于 2026 年 12 月在各服务商官网核对。部分外链可能包含推荐返佣，不会增加你的额外费用。",
+      "clawsimpleRow": {
+        "name": "ClawSimple（Linux 托管基线）",
+        "badge": "不需要 macOS 时的首选",
+        "hardware": "私有 Linux 服务器 · OpenClaw + Hermes",
+        "price": "$24.92/月（年付）· $29.90/月",
+        "billingRegion": "月付 / 年付 · 多区域",
+        "notes": "含 $13.5 AI 额度、托管搜索、3 分钟完成 Telegram 接入与自动更新。",
+        "action": "3 分钟部署"
+      },
+      "providerNotes": {
+        "macly": "即开即用的独立 M4 裸机，支持日/周/月/年付，适合短期测试 OpenClaw 或 iOS 编译。",
+        "myremotemac": "M4 月付门槛较低（$85/月起），另有 M6 机型（$149/月），提供完整管理员权限。",
+        "macminivault": "老牌美国 Mac 托管商，提供 M1–M6 租用及自带机器托管（Colocation）。",
+        "hostmyapple": "macOS VPS 入门价格最低（$24.99/月起），同时提供独立 Mac 服务器。",
+        "macrent": "M4/M6 独立裸机，支持日租（$15/天）与月付，官网明确支持 OpenClaw 场景。",
+        "oakhost": "德国欧洲机房，支持 1 周试用；因需求高，M4 机型经常处于缺货状态。",
+        "scaleway": "法国巴黎 M4 裸机，按小时计费（~€0.22/小时，24 小时起），适合短时脉冲任务。"
+      }
+    },
+    "pilot": {
+      "eyebrow": "5 席托管试点",
+      "title": "需要预装好 OpenClaw 的托管云端 Mac mini？",
+      "subtitle": "我们正在测试首批 5 席托管云端 Mac mini 需求（目标价 ~$149–$179/月，今日 $0 扣款）。若 14 天内满 5 席即启动第一批；否则为你发送一份免踩坑的自建 Mac mini 指南。",
+      "targetPriceLabel": "目标价：~$149–$179/月",
+      "dueTodayLabel": "今日支付 $0",
+      "emailLabel": "联系邮箱",
+      "emailPlaceholder": "you@example.com",
+      "useCaseLabel": "必须用到 macOS 的主要原因",
+      "useCases": {
+        "macos_automation": "macOS 原生应用（备忘录、Safari、快捷指令）",
+        "ios_xcode": "用 Agent 跑 iOS / Xcode 构建",
+        "local_ollama": "本地 Ollama / Metal 推理",
+        "multi_channel_openclaw": "7×24 OpenClaw / Hermes 网关",
+        "other": "其他工作流"
+      },
+      "regionLabel": "期望机房区域",
+      "regions": {
+        "us": "美国",
+        "eu": "欧洲",
+        "asia": "亚洲 / 新加坡",
+        "any": "不限区域"
+      },
+      "noteLabel": "需求备注（选填）",
+      "notePlaceholder": "例如所需内存（16GB / 24GB+）、计划接入的通道或模型...",
+      "submitCta": "登记 5 席试点意向",
+      "submittingCta": "提交中...",
+      "successTitle": "已登记到 5 席试点名单。",
+      "successBody": "本次不会产生任何扣费。若 14 天内满 5 席我们将优先发信通知接入；若未启动，也会把裸机部署 OpenClaw 的实操清单发给你。",
+      "errorGeneric": "暂时无法提交，请稍后再试。"
+    },
+    "faq": {
+      "eyebrow": "常见问题",
+      "title": "云端 Mac mini 与 OpenClaw 常见疑问",
+      "items": [
+        {
+          "question": "运行 OpenClaw 或 Hermes Agent 一定要用 Mac mini 吗？",
+          "answer": "不一定。只有需要操控 macOS 专属软件（Apple 备忘录、快捷指令、Safari、Xcode）或本地 Metal 模型时才需要。若主要跑 Telegram、Discord、联网搜索和云端大模型，Linux 服务器便宜得多且更稳定。"
+        },
+        {
+          "question": "租用云端 Mac mini 可以稳定挂 iMessage 吗？",
+          "answer": "通常不行。苹果会常规拦截或封禁来自商业数据中心 IP 的 Apple ID 与 iMessage 登录。如果核心诉求是 iMessage，云端租用方案并不可靠。"
+        },
+        {
+          "question": "想用最低成本在真苹果芯片上试跑 OpenClaw 怎么选？",
+          "answer": "优先选支持按天或按小时计费的裸机服务，比如 Scaleway（~€0.22/小时，24 小时起）、My Remote Mac（$14/天）、Macly（$14.99/天）或 MacRent（$15/天），跑通后再决定是否包月。"
+        },
+        {
+          "question": "macOS VPS 和独立裸机 Mac mini 有什么区别？",
+          "answer": "macOS VPS（例如 HostMyApple $24.99/月起）通过虚拟化共享物理机，适合轻量脚本；独立裸机则独享整台 M4/M6 硬件和完整 GPU/Metal 性能。"
+        },
+        {
+          "question": "提交 5 席托管试点意向后会发生什么？",
+          "answer": "今天不会扣任何费用。我们会在 14 天内统计真实需求：满 5 席即发邮件安排开通；若未满 5 席，我们会继续专注于 Linux 托管主线，并给你发一份裸机配置参考。"
+        }
+      ]
+    }
   }
 }

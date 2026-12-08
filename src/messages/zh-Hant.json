@@ -15,7 +15,8 @@
     "whatsNew": "最新更新",
     "viewAllUpdates": "查看所有更新",
     "relaunchFixHint": "新功能通常可直接使用；如果遇到異常，請聯繫支援，我們會檢查伺服器。",
-    "loading": "載入中..."
+    "loading": "載入中...",
+    "cloudMacMini": "雲端 Mac mini"
   },
   "home": {
     "socialProof": {
@@ -244,7 +245,12 @@
           "question": "通常幾個 agent 會讓一個 deployment 開始吃緊？不同 agent 的 AI credits 會共享嗎？",
           "answer": "目前實作裡沒有一個固定通用數字。少量輕量 Telegram 助手通常可以共存；真正容易吃緊的是多個 agent 同時活躍、頻繁執行長工具呼叫，或一起使用更重的模型。託管 AI credits 是按 deployment 或 seat 維度統計，所以同一個 deployment 下的 agent 會共享同一份用量池。"
         }
-      }
+      },
+      "cloudVsMacMiniLink": "比較雲端 Mac mini 服務商與價格 →"
+    },
+    "meta": {
+      "title": "ClawSimple - OpenClaw 與 Hermes Agent 託管雲端服務",
+      "description": "3 分鐘在私有雲端伺服器部署 OpenClaw 2026.12 或 Hermes Agent v1.0.0。內建平台 AI 額度、託管搜尋與 Telegram 機器人維運。"
     }
   },
   "pricing": {
@@ -886,5 +892,135 @@
     "login": "登入",
     "dashboard": "控制台",
     "expired": "登入狀態已變更，請重新開始對話。"
+  },
+  "macMini": {
+    "meta": {
+      "title": "OpenClaw 與 Hermes 雲端 Mac mini 租用比較（2026 年 12 月實測）| ClawSimple",
+      "description": "比較 2026 年 12 月主流雲端 Mac mini 供應商（Macly、My Remote Mac、Mac Mini Vault、HostMyApple、MacRent、OakHost、Scaleway）與 ClawSimple 託管 Linux 方案。"
+    },
+    "hero": {
+      "eyebrow": "2026 年 12 月硬體與雲端實測",
+      "title": "用雲端 Mac mini 跑 OpenClaw：何時真的需要，何時只是多花錢",
+      "subtitle": "多數 Telegram 與 Discord 機器人跑在 Linux 上更快更省。只有必須用到 macOS 應用、Xcode 或本地 Metal 模型時，才值得租雲端 Mac mini。",
+      "primaryCta": "比較 Mac mini 供應商",
+      "secondaryCta": "3 分鐘部署 Linux 機器人"
+    },
+    "reality": {
+      "title": "租用雲端 Mac 前先確認這 3 件事",
+      "cards": {
+        "whenMac": {
+          "title": "何時真正需要雲端 Mac mini",
+          "body": "工作流依賴 Apple 備忘錄、提醒事項、Safari、捷徑、Xcode iOS 編譯，或需要 16GB 以上統一記憶體執行本地 Ollama 模型。"
+        },
+        "whenLinux": {
+          "title": "何時託管 Linux 可省下 75% 預算",
+          "body": "若僅為 Telegram、Discord 或接雲端 API 的 OpenClaw / Hermes 任務，ClawSimple 年繳折合 $24.92/月（月繳 $29.90），含 AI 額度且 3 分鐘上線。"
+        },
+        "imessageCaveat": {
+          "title": "關於 iMessage 與 Apple ID 的風險",
+          "body": "幾乎所有商業機房 IP 的雲端 Mac 都會觸發 Apple ID 與 iMessage 風控阻擋。請勿僅為了串接 iMessage 而租用雲端 Mac mini。"
+        }
+      }
+    },
+    "table": {
+      "title": "雲端 Mac mini 供應商比較（2026 年 12 月核對）",
+      "subtitle": "整理獨立實體機與 macOS VPS 方案，並與 ClawSimple 託管 Linux 基線直接對照。",
+      "filters": {
+        "all": "全部",
+        "shortTerm": "支援日租 / 小時",
+        "monthly": "僅按月方案"
+      },
+      "columns": {
+        "provider": "供應商",
+        "hardware": "硬體規格",
+        "price": "官網核對價格",
+        "billingRegion": "計費與區域",
+        "notes": "OpenClaw 適配說明",
+        "action": "連結"
+      },
+      "billingLabels": {
+        "daily_monthly": "日租 / 月繳",
+        "monthly": "按月計費",
+        "hourly_monthly": "按小時 / 月繳"
+      },
+      "visitAction": "前往官網",
+      "affiliateTag": "合作連結",
+      "disclosure": "價格於 2026 年 12 月在各供應商官網核對。部分外連可能包含推薦分潤，不會增加您的額外費用。",
+      "clawsimpleRow": {
+        "name": "ClawSimple（Linux 託管基線）",
+        "badge": "不需 macOS 時的首選",
+        "hardware": "私有 Linux 伺服器 · OpenClaw + Hermes",
+        "price": "$24.92/月（年繳）· $29.90/月",
+        "billingRegion": "月繳 / 年繳 · 多區域",
+        "notes": "含 $13.5 AI 額度、託管搜尋、3 分鐘完成 Telegram 串接與自動更新。",
+        "action": "3 分鐘部署"
+      },
+      "providerNotes": {
+        "macly": "即開即用的獨立 M4 實體機，支援日/週/月/年繳，適合短期測試 OpenClaw 或 iOS 編譯。",
+        "myremotemac": "M4 月繳門檻較低（$85/月起），另有 M6 機型（$149/月），提供完整管理員權限。",
+        "macminivault": "老牌美國 Mac 託管商，提供 M1–M6 租用及自備主機託管（Colocation）。",
+        "hostmyapple": "macOS VPS 入門價格最低（$24.99/月起），同時提供獨立 Mac 伺服器。",
+        "macrent": "M4/M6 獨立實體機，支援日租（$15/天）與月繳，官網明確支援 OpenClaw 情境。",
+        "oakhost": "德國歐洲機房，支援 1 週試用；因需求高，M4 機型常態缺貨。",
+        "scaleway": "法國巴黎 M4 實體機，按小時計費（~€0.22/小時，24 小時起），適合短時突發負載。"
+      }
+    },
+    "pilot": {
+      "eyebrow": "5 席託管試點",
+      "title": "需要預先配置好 OpenClaw 的託管雲端 Mac mini？",
+      "subtitle": "我們正在評估首批 5 席託管雲端 Mac mini 需求（目標價 ~$149–$179/月，今日 $0 扣款）。若 14 天內滿 5 席即開放第一批；否則寄送一份實用的實體機自建指南給您。",
+      "targetPriceLabel": "目標價：~$149–$179/月",
+      "dueTodayLabel": "今日支付 $0",
+      "emailLabel": "聯絡信箱",
+      "emailPlaceholder": "you@example.com",
+      "useCaseLabel": "需要 macOS 的主要原因",
+      "useCases": {
+        "macos_automation": "macOS 原生應用（備忘錄、Safari、捷徑）",
+        "ios_xcode": "用 Agent 執行 iOS / Xcode 編譯",
+        "local_ollama": "本地 Ollama / Metal 推論",
+        "multi_channel_openclaw": "7×24 OpenClaw / Hermes 閘道器",
+        "other": "其他工作流"
+      },
+      "regionLabel": "偏好機房區域",
+      "regions": {
+        "us": "美國",
+        "eu": "歐洲",
+        "asia": "亞洲 / 新加坡",
+        "any": "不限區域"
+      },
+      "noteLabel": "需求備註（選填）",
+      "notePlaceholder": "例如所需記憶體（16GB / 24GB+）、預計串接的平台或模型...",
+      "submitCta": "登記 5 席試點意向",
+      "submittingCta": "送出中...",
+      "successTitle": "已登記至 5 席試點名單。",
+      "successBody": "本次不會產生任何扣款。若 14 天內滿 5 席我們會優先發信通知開通；若未啟動，也會將實體機部署 OpenClaw 的檢查清單寄給您。",
+      "errorGeneric": "暫時無法送出，請稍後再試。"
+    },
+    "faq": {
+      "eyebrow": "常見問題",
+      "title": "雲端 Mac mini 與 OpenClaw 常見疑問",
+      "items": [
+        {
+          "question": "執行 OpenClaw 或 Hermes Agent 一定要用 Mac mini 嗎？",
+          "answer": "不一定。只有需要操控 macOS 專屬軟體（Apple 備忘錄、捷徑、Safari、Xcode）或本地 Metal 模型時才需要。若主要跑 Telegram、Discord、聯網搜尋與雲端模型，Linux 伺服器更便宜也更省事。"
+        },
+        {
+          "question": "租用雲端 Mac mini 可以穩定串接 iMessage 嗎？",
+          "answer": "通常不行。蘋果會常規封鎖或標記來自商業機房 IP 的 Apple ID 與 iMessage 登入。若核心需求是 iMessage，雲端租用並不穩定。"
+        },
+        {
+          "question": "想用最低成本在真實 Apple Silicon 上試跑 OpenClaw 怎麼選？",
+          "answer": "優先選擇支援按天或按小時計費的實體機，例如 Scaleway（~€0.22/小時，24 小時起）、My Remote Mac（$14/天）、Macly（$14.99/天）或 MacRent（$15/天），驗證後再決定是否月繳。"
+        },
+        {
+          "question": "macOS VPS 和獨立實體 Mac mini 有什麼差別？",
+          "answer": "macOS VPS（例如 HostMyApple $24.99/月起）透過虛擬化共用硬體，適合輕量腳本；獨立實體機則獨享整台 M4/M6 硬體與完整 GPU/Metal 效能。"
+        },
+        {
+          "question": "送出 5 席託管試點意向後會怎樣？",
+          "answer": "今天不會扣除任何費用。我們會在 14 天內統計需求：若滿 5 席即發信通知開通；若未達標，我們會繼續專注於 Linux 託管主線，並寄給您一份實體機設定參考。"
+        }
+      ]
+    }
   }
 }

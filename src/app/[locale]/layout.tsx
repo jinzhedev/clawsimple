@@ -1,7 +1,11 @@
 import { Instrument_Sans, Instrument_Serif } from "next/font/google";
 import Script from "next/script";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages, setRequestLocale } from "next-intl/server";
+import {
+  getMessages,
+  getTranslations,
+  setRequestLocale,
+} from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
@@ -45,11 +49,11 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "home.meta" });
 
   const metadata = constructMetadata({
-    title: "ClawSimple - Managed OpenClaw Hosting for Telegram Bots",
-    description:
-      "Managed OpenClaw and Hermes Agent hosting for Telegram bots with platform AI, managed search, and server maintenance.",
+    title: t("title"),
+    description: t("description"),
     locale,
     path: "/",
   });

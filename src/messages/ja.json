@@ -15,7 +15,8 @@
     "whatsNew": "最新情報",
     "viewAllUpdates": "すべての更新を見る",
     "relaunchFixHint": "新機能は通常そのまま使えます。不具合があればサポートに連絡してください。サーバーを確認します。",
-    "loading": "読み込み中..."
+    "loading": "読み込み中...",
+    "cloudMacMini": "クラウド Mac mini"
   },
   "home": {
     "socialProof": {
@@ -244,7 +245,12 @@
           "question": "何体くらいの agent で重くなり始めますか？ AI credits は共有ですか？",
           "answer": "現在の実装では一律の固定数はありません。軽い Telegram アシスタントが数体なら同居しやすいですが、複数 agent が同時に活発に動き、長いツール実行や重いモデルを使い始めると余裕は減ります。managed AI credits は deployment または seat 単位で集計されるため、同じ deployment 上の agent は同じ利用バケットを共有します。"
         }
-      }
+      },
+      "cloudVsMacMiniLink": "クラウド Mac mini プロバイダーと料金を比較 →"
+    },
+    "meta": {
+      "title": "ClawSimple - OpenClaw・Hermes Agent マネージドクラウドホスティング",
+      "description": "OpenClaw 2026.12 と Hermes Agent v1.0.0 を専用サーバーへ3分で自動構築。プラットフォームAIクレジット、検索API、Telegramボット運用を標準搭載。"
     }
   },
   "pricing": {
@@ -884,5 +890,135 @@
     "login": "ログイン",
     "dashboard": "ダッシュボード",
     "expired": "ログイン状態が変わりました。新しい会話を開始してください。"
+  },
+  "macMini": {
+    "meta": {
+      "title": "OpenClaw・Hermes 向けクラウド Mac mini 比較（2026年12月調査）| ClawSimple",
+      "description": "2026年12月時点のクラウド Mac mini（Macly、My Remote Mac、Mac Mini Vault、HostMyApple、MacRent、OakHost、Scaleway）とマネージド Linux ホスティングを比較。"
+    },
+    "hero": {
+      "eyebrow": "2026年12月 ハードウェア・クラウド比較",
+      "title": "OpenClaw 用クラウド Mac mini — Apple Silicon が必要なケースと不要なケース",
+      "subtitle": "Telegram や Discord ボットの大半は Linux の方が高速で安価です。macOS 専用アプリ、Xcode、ローカル Metal モデルが必要な場合のみクラウド Mac mini を検討してください。",
+      "primaryCta": "Mac mini 事業者を見る",
+      "secondaryCta": "Linux ボットを3分で構築"
+    },
+    "reality": {
+      "title": "クラウド Mac を借りる前の確認ポイント",
+      "cards": {
+        "whenMac": {
+          "title": "クラウド Mac mini が活きる場面",
+          "body": "Apple メモ、Safari、ショートカット、Xcode での iOS ビルド、または 16GB 以上のユニファイドメモリでのローカル Ollama 推論が必要な場合。"
+        },
+        "whenLinux": {
+          "title": "マネージド Linux が 75% 安く済む場面",
+          "body": "Telegram・Discord・クラウド API 中心の OpenClaw / Hermes 運用なら、ClawSimple は年払いで月額換算 $24.92（月払い $29.90）から AI クレジット付きで利用できます。"
+        },
+        "imessageCaveat": {
+          "title": "iMessage と Apple ID の注意点",
+          "body": "ほぼすべてのデータセンター IP では Apple ID や iMessage のログインが制限されます。iMessage 連携のみを目的にクラウド Mac を借りるのは避けてください。"
+        }
+      }
+    },
+    "table": {
+      "title": "クラウド Mac mini プロバイダー比較（2026年12月確認）",
+      "subtitle": "ベアメタルおよび macOS VPS の最新料金と、ClawSimple のマネージド Linux 基準を並べて比較します。",
+      "filters": {
+        "all": "すべて",
+        "shortTerm": "日額 / 時間課金",
+        "monthly": "月額のみ"
+      },
+      "columns": {
+        "provider": "事業者",
+        "hardware": "ハードウェア",
+        "price": "確認済み料金",
+        "billingRegion": "課金・リージョン",
+        "notes": "OpenClaw での特徴",
+        "action": "リンク"
+      },
+      "billingLabels": {
+        "daily_monthly": "日額 / 月額",
+        "monthly": "月額",
+        "hourly_monthly": "時間 / 月額"
+      },
+      "visitAction": "公式サイト",
+      "affiliateTag": "提携リンク",
+      "disclosure": "料金は 2026年12月に各社公式サイトで確認した内容です。一部のリンクには紹介報酬が含まれる場合がありますが、追加費用は一切かかりません。",
+      "clawsimpleRow": {
+        "name": "ClawSimple（Linux 基準）",
+        "badge": "macOS 不要なら最適",
+        "hardware": "専用 Linux サーバー · OpenClaw + Hermes",
+        "price": "$24.92/月（年払い）· $29.90/月",
+        "billingRegion": "月額 / 年額 · マルチリージョン",
+        "notes": "$13.5 の AI クレジット、マネージド検索、3分セットアップ、自動アップデート込み。",
+        "action": "3分でデプロイ"
+      },
+      "providerNotes": {
+        "macly": "即時使える専有 M4 ベアメタル。日額・週額・月額・年額があり、短期検証や Xcode 用途に最適。",
+        "myremotemac": "M4 が $85/月から、M6 が $149/月から。管理者権限付きの専有環境。",
+        "macminivault": "米国老舗ホスティング。M1〜M6 のレンタルに加え本体持ち込みのコロケーションにも対応。",
+        "hostmyapple": "macOS VPS が $24.99/月からと最安水準。専有 Mac サーバーも提供。",
+        "macrent": "M4/M6 ベアメタルを日額 $15 または月額 $179 で提供。OpenClaw 用途を公式に案内。",
+        "oakhost": "ドイツ拠点の EU データセンター。1週間トライアルあり（M4 は在庫切れの場合あり）。",
+        "scaleway": "パリ拠点の M4 ベアメタル。24時間最低利用付きの従量課金（約€0.22/時）で短期検証向け。"
+      }
+    },
+    "pilot": {
+      "eyebrow": "5枠限定 マネージド検証",
+      "title": "OpenClaw 構築済みクラウド Mac mini が必要ですか？",
+      "subtitle": "5枠限定でマネージド Mac mini プラン（想定 $149–$179/月、本日の請求 $0）の需要を検証しています。14日以内に5枠埋まれば第1弾を開始し、満たない場合はセルフホスト手順をお送りします。",
+      "targetPriceLabel": "想定: ~$149–$179/月",
+      "dueTodayLabel": "本日の支払い $0",
+      "emailLabel": "メールアドレス",
+      "emailPlaceholder": "you@example.com",
+      "useCaseLabel": "macOS が必要な主な理由",
+      "useCases": {
+        "macos_automation": "macOS アプリ連携（メモ、Safari、ショートカット）",
+        "ios_xcode": "エージェントでの iOS / Xcode ビルド",
+        "local_ollama": "ローカル Ollama / Metal 推論",
+        "multi_channel_openclaw": "24時間稼働 OpenClaw / Hermes ゲートウェイ",
+        "other": "その他のワークフロー"
+      },
+      "regionLabel": "希望リージョン",
+      "regions": {
+        "us": "米国",
+        "eu": "欧州 (EU)",
+        "asia": "アジア / シンガポール",
+        "any": "どこでも可"
+      },
+      "noteLabel": "用途・要件メモ（任意）",
+      "notePlaceholder": "必要なメモリ容量（16GB / 24GB+）や接続予定のツールなど...",
+      "submitCta": "5枠パイロットに登録する",
+      "submittingCta": "送信中...",
+      "successTitle": "5枠パイロットの先行リストに登録しました。",
+      "successBody": "本日は課金されません。14日以内に5枠に達した場合は優先してご案内をお送りします。見送る場合もベアメタル Mac mini 用の手順書をお送りします。",
+      "errorGeneric": "送信できませんでした。時間をおいて再度お試しください。"
+    },
+    "faq": {
+      "eyebrow": "よくある質問",
+      "title": "クラウド Mac mini と OpenClaw について",
+      "items": [
+        {
+          "question": "OpenClaw や Hermes Agent を動かすのに Mac mini は必須ですか？",
+          "answer": "いいえ。macOS 専用アプリ（メモ、ショートカット、Safari、Xcode）やローカル Metal 推論を使わない限り必須ではありません。Telegram・Discord・クラウド LLM 中心なら Linux の方が安価で安定します。"
+        },
+        {
+          "question": "レンタルしたクラウド Mac mini で iMessage 連携は使えますか？",
+          "answer": "ほとんどの場合使えません。商業データセンターの IP からの Apple ID / iMessage ログインはブロック対象になりやすいため、iMessage 用途でのレンタルは非推奨です。"
+        },
+        {
+          "question": "実機の Apple Silicon で OpenClaw を最安で試すには？",
+          "answer": "Scaleway（約€0.22/時・24時間〜）、My Remote Mac（$14/日）、Macly（$14.99/日）、MacRent（$15/日）などの短期プランで動作確認してから月額契約するのが安全です。"
+        },
+        {
+          "question": "macOS VPS とベアメタル Mac mini の違いは何ですか？",
+          "answer": "macOS VPS（HostMyApple $24.99/月〜）は仮想化環境で軽量スクリプト向け、ベアメタルは M4/M6 の物理マシンを丸ごと専有し GPU/Metal をフル活用できます。"
+        },
+        {
+          "question": "5枠パイロットに登録するとどうなりますか？",
+          "answer": "本日の課金は一切ありません。14日間の反響を見て5枠集まれば個別にご案内し、集まらない場合は Linux マネージドホスティングに注力しつつセルフ構築ガイドのみお届けします。"
+        }
+      ]
+    }
   }
 }

@@ -15,7 +15,8 @@
     "whatsNew": "What's New",
     "viewAllUpdates": "View all updates",
     "relaunchFixHint": "New features are usually ready to use immediately. If anything feels off, contact support and we will check the server.",
-    "loading": "Loading..."
+    "loading": "Loading...",
+    "cloudMacMini": "Cloud Mac mini"
   },
   "home": {
     "socialProof": {
@@ -244,7 +245,12 @@
           "question": "How many agents usually make one deployment feel resource-constrained, and do they share AI credits?",
           "answer": "There is no single fixed number in the current product logic. A few light Telegram assistants on one deployment are usually fine; pressure shows up when several agents are all active at once, especially if they run long tool calls or heavier models. Managed AI credits are tracked at the deployment or seat level, so agents on the same deployment share that usage bucket."
         }
-      }
+      },
+      "cloudVsMacMiniLink": "Compare Cloud Mac mini providers & prices →"
+    },
+    "meta": {
+      "title": "ClawSimple - Managed OpenClaw & Hermes Agent Cloud Hosting",
+      "description": "Deploy OpenClaw 2026.12 or Hermes Agent v1.0.0 on a private server in 3 minutes. Platform AI credits, managed search, and Telegram bots included."
     }
   },
   "pricing": {
@@ -885,5 +891,135 @@
     "login": "Sign in",
     "dashboard": "Dashboard",
     "expired": "Your session changed. Please start a new conversation."
+  },
+  "macMini": {
+    "meta": {
+      "title": "Cloud Mac mini for OpenClaw & Hermes Agent (Dec 2026 Comparison) | ClawSimple",
+      "description": "Compare verified December 2026 Cloud Mac mini providers (Macly, My Remote Mac, Mac Mini Vault, HostMyApple, MacRent, OakHost, Scaleway) against managed Linux hosting."
+    },
+    "hero": {
+      "eyebrow": "Dec 2026 Hardware & Cloud Guide",
+      "title": "Cloud Mac mini for OpenClaw — When You Need Apple Silicon, and When You Don't",
+      "subtitle": "Most Telegram and Discord agents run faster and cheaper on Linux. Rent a cloud Mac mini only for macOS apps, Xcode, or local Metal models.",
+      "primaryCta": "Compare Mac mini hosts",
+      "secondaryCta": "Deploy Linux bot in 3 min"
+    },
+    "reality": {
+      "title": "Before renting a Mac in the cloud",
+      "cards": {
+        "whenMac": {
+          "title": "When Cloud Mac mini makes sense",
+          "body": "You need Apple Notes, Reminders, Safari, Shortcuts, Xcode iOS builds, or local Ollama inference on 16GB+ unified memory."
+        },
+        "whenLinux": {
+          "title": "When Managed Linux costs 75% less",
+          "body": "For Telegram, Discord, or API-backed OpenClaw and Hermes workflows, ClawSimple starts at $24.92/mo (yearly) or $29.90/mo with AI credits and setup handled."
+        },
+        "imessageCaveat": {
+          "title": "iMessage & Apple ID warning",
+          "body": "Data-center IPs on almost every cloud Mac provider trigger Apple ID and iMessage blocks. Do not rent a cloud Mac mini solely for iMessage bridging."
+        }
+      }
+    },
+    "table": {
+      "title": "Cloud Mac mini providers (verified Dec 2026)",
+      "subtitle": "Direct bare-metal and macOS VPS options compared side by side with ClawSimple's managed Linux baseline.",
+      "filters": {
+        "all": "All providers",
+        "shortTerm": "Daily / Hourly",
+        "monthly": "Monthly only"
+      },
+      "columns": {
+        "provider": "Provider",
+        "hardware": "Hardware",
+        "price": "Verified pricing",
+        "billingRegion": "Billing & region",
+        "notes": "Fit for OpenClaw",
+        "action": "Link"
+      },
+      "billingLabels": {
+        "daily_monthly": "Daily / Monthly",
+        "monthly": "Monthly",
+        "hourly_monthly": "Hourly / Monthly"
+      },
+      "visitAction": "Visit",
+      "affiliateTag": "Partner link",
+      "disclosure": "Prices checked December 2026 on official provider pages. Some outbound links may earn a referral commission at no extra cost to you.",
+      "clawsimpleRow": {
+        "name": "ClawSimple (Linux baseline)",
+        "badge": "Best if macOS isn't required",
+        "hardware": "Private Linux server · OpenClaw + Hermes",
+        "price": "$24.92/mo (yearly) · $29.90/mo",
+        "billingRegion": "Monthly / Yearly · Multi-region",
+        "notes": "Includes $13.5 AI credits, managed search, 3-minute Telegram bot setup, and automated updates.",
+        "action": "Deploy in 3 min"
+      },
+      "providerNotes": {
+        "macly": "Instant bare-metal M4 with daily, weekly, and monthly plans. Good for short OpenClaw or Xcode sprints.",
+        "myremotemac": "Lower monthly entry on M4 ($85/mo) plus M6 tier ($149/mo) with full admin access.",
+        "macminivault": "Long-running US host with M1–M6 rentals and colocation if you ship your own Mac mini.",
+        "hostmyapple": "Lowest-priced macOS VPS entry ($24.99/mo); also offers dedicated bare-metal Mac servers.",
+        "macrent": "Bare-metal M4/M6 with daily ($15/day) and monthly plans; explicitly documents OpenClaw use cases.",
+        "oakhost": "EU data center in Germany with 1-week trial option; M4 stock frequently sells out.",
+        "scaleway": "European M4 bare-metal with 24-hour minimum hourly billing (~€0.22/hr) for burst workloads."
+      }
+    },
+    "pilot": {
+      "eyebrow": "5-Seat Managed Batch",
+      "title": "Want a pre-configured Cloud Mac mini for OpenClaw?",
+      "subtitle": "We are gauging demand for a 5-seat managed Mac mini batch (~$149–$179/mo target, $0 due today). If 5 seats fill in 14 days, we open Batch 1; otherwise we email you a clean bare-metal setup guide.",
+      "targetPriceLabel": "Target: ~$149–$179/mo",
+      "dueTodayLabel": "$0 due today",
+      "emailLabel": "Work or personal email",
+      "emailPlaceholder": "you@example.com",
+      "useCaseLabel": "Primary macOS requirement",
+      "useCases": {
+        "macos_automation": "macOS apps (Notes, Safari, Shortcuts)",
+        "ios_xcode": "iOS / Xcode builds with agent",
+        "local_ollama": "Local Ollama / Metal inference",
+        "multi_channel_openclaw": "24/7 OpenClaw / Hermes gateway",
+        "other": "Other workflow"
+      },
+      "regionLabel": "Preferred region",
+      "regions": {
+        "us": "United States",
+        "eu": "Europe (EU)",
+        "asia": "Asia / Singapore",
+        "any": "Any region"
+      },
+      "noteLabel": "Workflow details (optional)",
+      "notePlaceholder": "Model, RAM needs (16GB vs 24GB+), or channels you plan to connect...",
+      "submitCta": "Reserve pilot spot",
+      "submittingCta": "Sending...",
+      "successTitle": "You are on the 5-seat pilot list.",
+      "successBody": "We recorded your request with $0 charged. If Batch 1 opens within 14 days, we will email you first; otherwise we will send our bare-metal Mac mini OpenClaw setup notes.",
+      "errorGeneric": "Could not submit right now. Please try again shortly."
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Cloud Mac mini & OpenClaw questions",
+      "items": [
+        {
+          "question": "Do I actually need a Mac mini to run OpenClaw or Hermes Agent?",
+          "answer": "No, unless your agent specifically controls macOS-only software (Apple Notes, Shortcuts, Safari, Xcode) or runs local Metal models. For Telegram, Discord, web search, and cloud LLMs, a Linux server is much cheaper and easier to maintain."
+        },
+        {
+          "question": "Can I run iMessage bridges on a rented Cloud Mac mini?",
+          "answer": "Usually no. Apple routinely blocks or flags Apple ID and iMessage logins originating from commercial data-center IP ranges. Treat iMessage on cloud-hosted Macs as unsupported."
+        },
+        {
+          "question": "What is the cheapest way to test OpenClaw on real Apple Silicon?",
+          "answer": "Short-term daily or hourly rentals—such as Scaleway (~€0.22/hr with a 24h minimum), My Remote Mac ($14/day), Macly ($14.99/day), or MacRent ($15/day)—let you validate your workflow before committing to a monthly contract."
+        },
+        {
+          "question": "What is the difference between a macOS VPS and bare-metal Mac mini hosting?",
+          "answer": "A macOS VPS (like HostMyApple from $24.99/mo) shares underlying hardware via virtualization and works for light scripts, while bare-metal Mac mini hosts give you a dedicated M4/M6 machine with full GPU/Metal access."
+        },
+        {
+          "question": "What happens after I submit the 5-seat managed Mac mini waitlist?",
+          "answer": "Nothing is billed today. We review seat requests over a 14-day window: if at least 5 real seats fill, we email onboarding details; if not, we keep ClawSimple focused on managed Linux hosting and send you our bare-metal setup checklist."
+        }
+      ]
+    }
   }
 }

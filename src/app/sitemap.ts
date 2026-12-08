@@ -10,6 +10,12 @@ const STATIC_ROUTES: Array<{
   lastModified?: Date;
 }> = [
   { route: "", changeFrequency: "weekly", priority: 1 },
+  {
+    route: "cloud-mac-mini",
+    changeFrequency: "weekly",
+    priority: 0.85,
+    lastModified: new Date("2026-12-09"),
+  },
   { route: "blog", changeFrequency: "weekly", priority: 0.8 },
   {
     route: "roadmap",
